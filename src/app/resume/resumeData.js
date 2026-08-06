@@ -32,7 +32,7 @@ export default function ResumeData() {
               height={454}
               className="display-picture"
             />
-            <div className="experience-tag">6 years experience</div>
+            <div className="experience-tag">7 years experience</div>
           </div>
           <div className="resume-name-box">
             <p
@@ -76,24 +76,43 @@ export default function ResumeData() {
                 </p>
               </div>
               <div className="resume-body">
-                <a
-                  href={i.url}
-                  className="role resume-text albert font-weight-600"
-                >
-                  {i.myrole} at {i.company}
-                </a>
-                <p className="location resume-text jetbrains font-weight-300 opacity-05 text-uppercase">
+                <p className="role resume-text albert font-weight-600">
+                  <a href={i.url} className="role-link">
+                    {i.myrole}
+                  </a>{" "}
+                  <span
+                    className="albert font-weight-400 opacity-05"
+                    style={{ textTransform: "lowercase" }}
+                  >
+                    at
+                  </span>{" "}
+                  <a
+                    href={i.companyUrl || i.url}
+                    className="company-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {i.company}
+                  </a>
+                </p>
+                <p className="location resume-text jetbrains font-weight-300 opacity-05 text-capitalize">
                   {i.location}
                 </p>
                 <div className="contributions-box">
-                  {i.contributions.map((j, index) => (
-                    <div key={index} className="contributions-list">
-                      <span>-</span>
-                      <p className="thumb-description about-text contributions">
-                        {j}
+                  {i.contributions.map((j, index) =>
+                    j.startsWith("## ") ? (
+                      <p key={index} className="contribution-group-heading">
+                        {j.replace("## ", "")}
                       </p>
-                    </div>
-                  ))}
+                    ) : (
+                      <div key={index} className="contributions-list">
+                        <span>-</span>
+                        <p className="thumb-description about-text contributions">
+                          {j}
+                        </p>
+                      </div>
+                    ),
+                  )}
                 </div>
                 <div className="tags-flex skills-box">
                   {i.skills.map((i, index) => (
@@ -134,25 +153,38 @@ export default function ResumeData() {
                 </p>
               </div>
               <div className="resume-body">
-                <a
-                  href={i.url}
-                  className="role resume-text albert font-weight-600"
-                >
-                  {/* {i.tagline} at {i.company} */}
-                  {i.tagline}
-                </a>
-                <p className="location resume-text jetbrains font-weight-300 opacity-05 text-uppercase">
+                <p className="role resume-text albert font-weight-600">
+                  <a href={i.url} className="role-link">
+                    {i.tagline}
+                  </a>{" "}
+                  <span className="albert font-weight-400 opacity-05">·</span>{" "}
+                  <a
+                    href={i.companyUrl || i.url}
+                    className="company-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {i.company}
+                  </a>
+                </p>
+                <p className="location resume-text jetbrains font-weight-300 opacity-05 text-capitalize">
                   {i.location}
                 </p>
                 <ul className="contributions-box">
-                  {i.contributions.map((j, index) => (
-                    <div key={index} className="contributions-list">
-                      <span>-</span>
-                      <p className="thumb-description about-text contributions">
-                        {j}
+                  {i.contributions.map((j, index) =>
+                    j.startsWith("## ") ? (
+                      <p key={index} className="contribution-group-heading">
+                        {j.replace("## ", "")}
                       </p>
-                    </div>
-                  ))}
+                    ) : (
+                      <div key={index} className="contributions-list">
+                        <span>-</span>
+                        <p className="thumb-description about-text contributions">
+                          {j}
+                        </p>
+                      </div>
+                    ),
+                  )}
                 </ul>
                 <div className="tags-flex skills-box">
                   {i.skills.map((i, index) => (
@@ -199,7 +231,7 @@ export default function ResumeData() {
                 >
                   {i.name} from {i.organization}
                 </a>
-                <p className="location resume-text jetbrains font-weight-300 opacity-05 text-uppercase">
+                <p className="location resume-text jetbrains font-weight-300 opacity-05 text-capitalize">
                   ID: {i.certificateId}
                 </p>
               </div>
@@ -234,7 +266,7 @@ export default function ResumeData() {
                 <p className="thumb-description about-text contributions">
                   {i.school}
                 </p>
-                <p className="location resume-text jetbrains font-weight-300 opacity-05 text-uppercase">
+                <p className="location resume-text jetbrains font-weight-300 opacity-05 text-capitalize">
                   {i.location}
                 </p>
               </div>

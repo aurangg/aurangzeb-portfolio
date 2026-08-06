@@ -13,7 +13,7 @@ export default function Suggestion({ setSuggestion }) {
     >
       <Image src="/idea-bulb.svg" alt="bulb" width={120} height={120} />
       <div
-        className="jetbrains text-uppercase font-weight-500"
+        className="jetbrains text-capitalize font-weight-500"
         style={{
           textAlign: "center",
           fontSize: "16px",

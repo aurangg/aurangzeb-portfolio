@@ -91,7 +91,7 @@ export default function Footer() {
               </p>
               <Link
                 href={`/${roadmap_page}`}
-                className="nav-items-text footer-link text-uppercase jetbrains"
+                className="nav-items-text footer-link text-capitalize jetbrains"
               >
                 Roadmap
               </Link>

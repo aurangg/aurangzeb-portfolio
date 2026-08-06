@@ -38,7 +38,7 @@ a {
 
 h6,
 p {
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-optical-sizing: auto;
   font-style: normal;
   font-variation-settings: "wdth" 100;
@@ -88,13 +88,13 @@ p {
   z-index: 1;
   color: var(--blue900);
   text-align: center;
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 40px;
   font-style: normal;
   font-weight: 700;
   line-height: normal;
   letter-spacing: -2.8px;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 .photos-banner-avatar-glow {
   position: relative;
@@ -106,13 +106,13 @@ p {
   z-index: 4;
   color: var(--blue900);
   text-align: right;
-  font-family: var(--font-jetbrains-mono), serif;
+  font-family: var(--font-geist), serif;
   font-size: 18px;
   font-style: normal;
   font-weight: 300;
   line-height: normal;
   letter-spacing: -0.36px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   opacity: 0.4;
   margin-top: -32px;
 }
@@ -524,7 +524,7 @@ Project Dots */
 .banner-chip {
   color: var(--blue900);
   text-align: center;
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -543,7 +543,7 @@ Project Dots */
 }
 .banner-title {
   color: var(--Blue-900, #011438);
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 56px;
   font-style: normal;
   font-weight: 600;
@@ -553,13 +553,13 @@ Project Dots */
 }
 .banner-description {
   color: var(--Blue-900, #011438);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 18px;
   font-style: normal;
   font-weight: 300;
   line-height: normal;
   letter-spacing: -0.36px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   opacity: 0.4;
   margin-bottom: 48px;
 }
@@ -593,7 +593,7 @@ Project Dots */
 }
 .thumb-title {
   color: var(--blue900);
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 32px;
   font-style: normal;
   font-weight: 600;
@@ -603,7 +603,7 @@ Project Dots */
 }
 .thumb-description {
   color: var(--blue900);
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -622,21 +622,25 @@ Project Dots */
   position: absolute;
   top: 48px;
   left: 48px;
-  transition: 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+  transform: translate(0, 0);
+  transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .project-box {
   border: 1px solid #d0dbe7;
   padding: 24px !important;
   border-radius: 24px;
   margin-bottom: 48px;
-  transition: 0.3s;
   cursor: pointer;
   background-color: var(--white);
-  transition: 0.3s;
+  transition: transform 160ms ease-out;
 }
-.project-box:hover .thumb-img {
-  top: 36px;
-  left: 36px;
+.project-box:active {
+  transform: scale(0.99);
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-box:hover .thumb-img {
+    transform: translate(-12px, -12px);
+  }
 }
 .project-image-container {
   position: relative;
@@ -675,7 +679,7 @@ Project Dots */
 }
 .chip-text {
   color: var(--blue900);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 12px;
   font-style: normal;
   font-weight: 200;
@@ -686,23 +690,26 @@ Project Dots */
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 24px;
-  border-radius: 12px;
+  padding: 16px 24px;
+  border-radius: 999px;
   border: 1px solid var(--Stroke-2, #bcbcbc);
   background: linear-gradient(0deg, #141414 0%, #5a5a5a 100%);
   box-shadow: 0px 0px 9px 0px rgba(199, 199, 199, 0.15);
   color: var(--White, #fff);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 16px;
-  font-style: normal;
-  font-weight: 300;
+  font-style: 24px;
+  font-weight: 500;
   line-height: normal;
-  letter-spacing: -0.32px;
-  text-transform: uppercase;
+  letter-spacing: -0.1px;
   width: max-content;
-  transition: 0.3s;
+  transition: transform 160ms ease-out;
   position: relative;
   z-index: 2;
+}
+.project-btn:active {
+  transform: scale(0.97);
+  transition: transform 120ms ease-out;
 }
 .navbar-btn {
   border-radius: 38px !important;
@@ -710,9 +717,14 @@ Project Dots */
 .navbar-btn-icon {
   display: none !important;
 }
-.project-box:hover .project-btn {
-  gap: 14px;
-  /* background: linear-gradient(180deg, #141414 0%, #5a5a5a 100%); */
+.project-btn-icon {
+  display: inline-flex;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-box:hover .project-btn-icon {
+    transform: translateX(4px);
+  }
 }
 .project-space-vertical {
   display: flex;
@@ -722,13 +734,13 @@ Project Dots */
 }
 .project-tags {
   color: var(--blue900);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 12px;
   font-style: normal;
   font-weight: 200;
   line-height: 16px;
   letter-spacing: -0.28px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   opacity: 0.5;
 }
 .tags-flex {
@@ -753,20 +765,20 @@ Project Dots */
 .section-subheading {
   color: var(--blue900);
   text-align: center;
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 16px;
   font-style: normal;
   font-weight: 200;
   line-height: normal;
   letter-spacing: -0.32px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   margin-bottom: 4px;
   opacity: 0.5;
 }
 .section-heading {
   color: var(--blue900);
   text-align: center;
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 40px;
   font-style: normal;
   font-weight: 700;
@@ -819,13 +831,13 @@ Project Dots */
   background: #f40;
   padding: 8px 12px;
   color: var(--white);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 16px;
   font-style: normal;
   font-weight: 300;
   line-height: 24px; /* 150% */
   letter-spacing: -0.32px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   position: absolute;
   bottom: 15px;
   left: 10px;
@@ -882,7 +894,7 @@ Project Dots */
 .nav-items-text {
   color: var(--blue900);
   text-align: center;
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 18px;
   font-style: normal;
   font-weight: 500;
@@ -924,6 +936,41 @@ Project Dots */
   padding: 40px;
   margin-bottom: 32px;
 }
+.webgl-gallery {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  min-height: 480px;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.webgl-gallery:active {
+  cursor: grabbing;
+}
+.webgl-gallery canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.webgl-gallery-caption {
+  position: absolute;
+  transform: translate(-50%, calc(-50% - 90px));
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  padding: 6px 10px;
+  z-index: 3;
+  opacity: 0;
+  animation: webgl-caption-in 150ms ease forwards;
+}
+@keyframes webgl-caption-in {
+  to {
+    opacity: 1;
+  }
+}
 .gallery-container {
   width: 100%;
   margin-bottom: 12px;
@@ -950,19 +997,19 @@ Project Dots */
 }
 .picture-caption {
   color: var(--blue900);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 14px;
   font-style: normal;
   font-weight: 200;
   line-height: normal;
   letter-spacing: -0.36px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   opacity: 0.8;
 }
 .album-heading {
   color: var(--blue900);
   text-align: left;
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 32px;
   font-style: normal;
   font-weight: 600;
@@ -989,7 +1036,7 @@ Project Dots */
 }
 .footer-head-text {
   color: var(--blue900);
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 14px;
   font-style: normal;
   font-weight: 500;
@@ -1016,13 +1063,13 @@ Project Dots */
   border-radius: 2px;
   padding: 4px 6px;
   color: var(--blue900);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 12px;
   font-style: normal;
   font-weight: 200;
   line-height: normal;
   letter-spacing: -0.36px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   position: absolute;
   top: -40px;
   opacity: 0;
@@ -1045,13 +1092,13 @@ Project Dots */
   right: 33%;
   top: -23px;
   color: var(--white);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 16px;
   font-style: normal;
   font-weight: 300;
   line-height: 24px; /* 150% */
   letter-spacing: -0.32px;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 .section-padding-main {
   padding-top: 64px;
@@ -1111,6 +1158,36 @@ Project Dots */
   width: 100%;
   height: 24px;
 }
+.skeleton-button,
+.skeleton-tags,
+.skeleton-dot,
+.skeleton-logo,
+.skeleton-title,
+.skeleton-description {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton) 25%,
+    #f2f6ff 50%,
+    var(--skeleton) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-button,
+  .skeleton-tags,
+  .skeleton-dot,
+  .skeleton-logo,
+  .skeleton-title,
+  .skeleton-description {
+    animation-duration: 3s;
+  }
+}
 .work-data {
   display: flex;
   flex-direction: column;
@@ -1120,13 +1197,13 @@ Project Dots */
 }
 .data-title {
   color: var(--blue900);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 12px;
   font-style: normal;
   font-weight: 200;
   line-height: 16px; /* 133.333% */
   letter-spacing: -0.96px;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 .data-detail-title {
   font-weight: 800 !important;
@@ -1134,7 +1211,7 @@ Project Dots */
 }
 .data-info {
   color: var(--blue900);
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 18px;
   font-style: normal;
   font-weight: 600;
@@ -1183,13 +1260,13 @@ Project Dots */
 }
 .project-img-caption {
   color: var(--blue900);
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
   font-size: 14px;
   font-style: normal;
   font-weight: 200;
   line-height: 20px;
   letter-spacing: -0.28px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   opacity: 0.8;
   margin-top: 12px;
 }
@@ -1222,7 +1299,7 @@ Project Dots */
 }
 .text-block-heading {
   color: var(--blue900);
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 20px;
   font-style: normal;
   font-weight: 600;
@@ -1233,7 +1310,7 @@ Project Dots */
 .text-block-info {
   padding-left: 16px;
   color: var(--blue900);
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 300;
@@ -1315,7 +1392,7 @@ Project Dots */
 }
 .hobbies-text {
   color: var(--blue900);
-  font-family: var(--font-albert-sans);
+  font-family: var(--font-funnel-display);
   font-size: 18px;
   font-style: normal;
   font-weight: 500;
@@ -1400,7 +1477,7 @@ CSS Attempt
   font-feature-settings:
     "liga" off,
     "calt" off;
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -1423,7 +1500,7 @@ CSS Attempt
   min-height: 25vh;
 }
 .inquiry-done {
-  font-family: var(--font-albert-sans) !important;
+  font-family: var(--font-funnel-display) !important;
   font-weight: 600;
   font-size: 20px;
   text-transform: none;
@@ -1445,7 +1522,7 @@ CSS Attempt
 }
 .review-name {
   color: var(--blue900);
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 20px;
   font-style: normal;
   font-weight: 600;
@@ -1460,7 +1537,7 @@ CSS Attempt
 }
 .review-post {
   color: var(--blue900);
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -1474,7 +1551,7 @@ CSS Attempt
 }
 .review-text {
   color: var(--blue900);
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -1509,7 +1586,7 @@ CSS Attempt
   color: #4e6cb9;
   text-decoration: underline;
   text-align: center;
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 500;
@@ -1531,6 +1608,91 @@ CSS Attempt
   top: 12px;
   right: 12px;
   z-index: 2;
+}
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(1, 20, 56, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.lightbox-backdrop.lightbox-visible {
+  opacity: 1;
+}
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  transform: scale(0.96);
+  opacity: 0;
+  transition:
+    transform 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.lightbox-visible .lightbox-content {
+  transform: scale(1);
+  opacity: 1;
+}
+.lightbox-image-wrap {
+  position: relative;
+  max-height: 80vh;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.lightbox-image {
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.lightbox-download {
+  top: 16px;
+  right: 16px;
+}
+.lightbox-close {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 201;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 24px;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lightbox-close:hover {
+    opacity: 0.7;
+  }
+}
+.lightbox-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  color: var(--white);
+}
+.lightbox-caption .picture-caption {
+  color: var(--white);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-backdrop,
+  .lightbox-content {
+    transition-duration: 0ms;
+  }
 }
 
 @keyframes spin {
@@ -1563,7 +1725,7 @@ CSS Attempt
   flex-direction: column;
 }
 .resume-name {
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 40px;
   font-weight: 700;
   line-height: 48px;
@@ -1576,18 +1738,18 @@ CSS Attempt
 .resume-title {
   color: var(--blue900);
   text-align: left;
-  font-family: var(--font-jetbrains-mono), serif;
+  font-family: var(--font-geist), serif;
   font-size: 18px;
   font-style: normal;
   font-weight: 300;
   line-height: 28px;
   letter-spacing: -0.36px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   opacity: 0.6;
   margin-bottom: 8px;
 }
 .resume-name-box-location {
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 18px;
   font-weight: 400;
   line-height: 24px;
@@ -1600,13 +1762,13 @@ CSS Attempt
 .resume-property-text {
   color: var(--blue900);
   text-align: left;
-  font-family: var(--font-jetbrains-mono), serif;
+  font-family: var(--font-geist), serif;
   font-size: 18px;
   font-style: normal;
   font-weight: 300;
   line-height: 28px;
   letter-spacing: -0.36px;
-  text-transform: uppercase;
+  text-transform: capitalize;
   opacity: 1;
   margin-bottom: 24px;
 }
@@ -1619,10 +1781,10 @@ CSS Attempt
   letter-spacing: -0.36px;
 }
 .jetbrains {
-  font-family: var(--font-jetbrains-mono);
+  font-family: var(--font-geist);
 }
 .albert {
-  font-family: var(--font-albert-sans);
+  font-family: var(--font-funnel-display);
 }
 .font-weight-300 {
   font-weight: 300;
@@ -1658,8 +1820,45 @@ CSS Attempt
   line-height: 24px !important;
   transition: 0.3s;
 }
-.role:hover {
+.role-link {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .role-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.company-link {
+  color: #6b8aff;
   text-decoration: underline;
+  text-decoration-color: rgba(107, 138, 255, 0.35);
+  text-underline-offset: 3px;
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .company-link:hover {
+    color: #4a6eff;
+    text-decoration-color: currentColor;
+  }
+}
+.contribution-group-heading {
+  color: var(--blue900);
+  font-family: var(--font-geist), serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+  opacity: 0.45;
+  margin-top: 16px;
+  margin-bottom: 4px;
+}
+.contribution-group-heading:first-child {
+  margin-top: 0;
 }
 .tagline {
   color: var(--blue900);
@@ -1682,7 +1881,7 @@ CSS Attempt
 .resume-property-title {
   color: var(--blue900);
   text-align: left;
-  font-family: var(--font-albert-sans), serif;
+  font-family: var(--font-funnel-display), serif;
   font-size: 18px;
   font-style: normal;
   font-weight: 500;
@@ -1701,8 +1900,8 @@ CSS Attempt
 .resume-body {
   width: 75%;
 }
-.text-uppercase {
-  text-transform: uppercase;
+.text-capitalize {
+  text-transform: capitalize;
 }
 .contributions-box {
   display: flex;
@@ -1911,10 +2110,6 @@ CSS Attempt
   }
   .project-box {
     padding: 16px !important;
-  }
-  .project-box:hover .thumb-img {
-    top: unset;
-    left: unset;
   }
   .written-name {
     top: -60px;

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
+import { Heatmap } from "@paper-design/shaders-react";
 import Link from "next/link";
 import {
   about_page,
@@ -70,20 +71,20 @@ export default function NavbarTest() {
         className={`navbar-container ${shrink && !hovered ? "shrink-gap" : ""}`}
       >
         <Link href="/" className="nav-logo">
-          <svg
-            width="51"
-            height="40"
-            viewBox="0 0 51 40"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              fillRule="evenodd"
-              clipRule="evenodd"
-              d="M39.0043 14.8487C39.3915 15.5534 39.7932 16.2677 40.2074 16.9843C43.011 21.8353 46.1462 26.3726 48.9544 28.8906L43.6137 34.8469C40.3381 31.9098 37.1751 27.4439 34.5275 23.0908C31.9889 27.2746 28.8399 31.6896 25.3729 34.8323L20 28.9051C22.8248 26.3445 25.6888 22.332 28.1739 18.1298C28.8184 17.04 29.426 15.957 29.9898 14.9089C28.617 12.2057 27.5313 9.83987 26.8627 8.24284L34.242 5.15317C34.5964 5.9996 35.0975 7.12195 35.7175 8.42791L40.9339 10.5883C40.4532 11.749 39.8001 13.209 39.0043 14.8487Z"
-              fill="#011438"
-            />
-          </svg>
+          <Heatmap
+            width={51}
+            height={40}
+            image="/portfolio-logo.svg"
+            colors={["#0059ff", "#367bf2", "#ffe4cc"]}
+            colorBack="#f5f8ff"
+            contour={1}
+            angle={116}
+            noise={0}
+            innerGlow={0.68}
+            outerGlow={0}
+            speed={1.02}
+            scale={0.75}
+          />
         </Link>
 
         {navLinks.map(({ href, label, icon }) => (

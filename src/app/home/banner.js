@@ -1,4 +1,6 @@
+"use client";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import LinkButton from "../components/link-button";
 import { contact_page } from "@/constants/urls";
 import BasicDot from "../components/BasicDot";
@@ -18,7 +20,16 @@ export default function Banner({ homepage }) {
         <div className="row">
           <div className="col-lg-12">
             <div className="banner-box">
-              <div className="banner-header">
+              <motion.div
+                className="banner-header"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  ease: [0.25, 1, 0.5, 1],
+                  delay: 0.1,
+                }}
+              >
                 <div className="written-name">
                   <svg
                     width="128"
@@ -73,8 +84,17 @@ export default function Banner({ homepage }) {
                   name="Contact Me"
                   url={contact_page}
                 />
-              </div>
-              <div className="display-container">
+              </motion.div>
+              <motion.div
+                className="display-container"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  ease: [0.25, 1, 0.5, 1],
+                  delay: 0.2,
+                }}
+              >
                 <Image
                   className="display-picture"
                   src={homepage.data.display.url}
@@ -83,8 +103,8 @@ export default function Banner({ homepage }) {
                   alt={homepage.data.display.alt}
                   priority
                 />
-                <div className="experience-tag">6 years experience</div>
-              </div>
+                <div className="experience-tag">7 years experience</div>
+              </motion.div>
             </div>
           </div>
         </div>

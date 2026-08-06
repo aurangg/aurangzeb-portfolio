@@ -9,7 +9,7 @@ export default function Roadmap() {
   const roadmapData = roadmap;
   const upcoming = roadmapData.filter((item) => item.status === "upcoming");
   const inProgress = roadmapData.filter(
-    (item) => item.status === "in-progress"
+    (item) => item.status === "in-progress",
   );
   const completed = roadmapData.filter((item) => item.status === "completed");
   const [suggestion, setSuggestion] = useState(false);
@@ -30,7 +30,7 @@ export default function Roadmap() {
               <div className="roadmap-column">
                 {upcoming.map((item, index) => (
                   <div className="roadmap-item" key={index}>
-                    <div className="role resume-text jetbrains text-uppercase font-weight-500">
+                    <div className="role resume-text jetbrains text-capitalize font-weight-500">
                       {item.title}
                     </div>
                     <div className="thumb-description about-text contributions opacity-05">
@@ -57,7 +57,7 @@ export default function Roadmap() {
               <div className="roadmap-column">
                 {inProgress.map((item, index) => (
                   <div className="roadmap-item" key={index}>
-                    <div className="role resume-text jetbrains text-uppercase font-weight-500">
+                    <div className="role resume-text jetbrains text-capitalize font-weight-500">
                       {item.title}
                     </div>
                     <div className="thumb-description about-text contributions opacity-05">
@@ -74,7 +74,7 @@ export default function Roadmap() {
               <div className="roadmap-column">
                 {completed.map((item, index) => (
                   <div className="roadmap-item" key={index}>
-                    <div className="role resume-text jetbrains text-uppercase font-weight-500">
+                    <div className="role resume-text jetbrains text-capitalize font-weight-500">
                       {item.title}
                     </div>
                     <div className="thumb-description about-text contributions opacity-05">
